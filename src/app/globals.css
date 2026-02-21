@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  /* Color palette */
+  --color-primary: #1560BD;
+  --color-primary-dark: #11509D;
+  --color-primary-light: #4A93EB;
+  --color-secondary: #708090;
+  --color-accent: #536878;
+  --color-neutral-light: #91A3B0;
+  --color-neutral-lighter: #C0C0C0;
+  --color-dark: #0A0A0A;
+  --color-light: #F8F9FA;
+  
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  
+  /* Spacing */
+  --spacing-section: 6rem;
+  
+  /* Shadows */
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-card-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* Border radius */
+  --radius-card: 1rem;
+  --radius-button: 0.5rem;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-light);
+    color: var(--color-dark);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .container-custom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-padding {
+    padding: var(--spacing-section) 0;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-(--color-primary) text-white rounded-[var(--radius-button)] font-medium transition-all duration-300 hover:bg-(--color-primary-dark) hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-(--color-primary) text-(--color-primary) rounded-[var(--radius-button)] font-medium transition-all duration-300 hover:bg-(--color-primary) hover:text-white;
+  }
+
+  .card-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@utility gradient-mesh {
+  background: linear-gradient(135deg, rgba(21, 96, 189, 0.1) 0%, rgba(112, 128, 144, 0.05) 100%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
